@@ -293,6 +293,10 @@
       stroke-linejoin: round;
     }
 
+    .map-country {
+      transition: fill 0.45s ease;
+    }
+
     /* FOOTER İLETİŞİM ŞERİDİ */
     .footer {
       background-color: var(--hitit-burgundy-dark);
@@ -511,6 +515,14 @@
       .modal-overlay {
         display: none !important;
       }
+      .partner-arc {
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+      }
+      .partner-marker,
+      .map-country-label {
+        opacity: 1 !important;
+      }
     }
   </style>
 </head>
@@ -638,7 +650,7 @@
         </p>
       </div>
 
-      <div class="map-container" aria-label="Real vector map of Europe and Türkiye highlighting Çorum">
+      <div class="map-container" aria-label="Real vector map of Europe and Türkiye highlighting Çorum and partner countries">
         <svg id="europe-map" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
     </section>
@@ -658,7 +670,7 @@
         <span>mehmetkemalaydin@hitit.edu.tr</span>
       </a>
 
-      <a class="footer-contact" href="tel:+903642193750">
+      <a class="footer-contact" href="tel:+903642192310">
         <svg class="footer-icon" viewBox="0 0 24 24">
           <rect x="6" y="2" width="12" height="20" rx="2" />
           <line x1="12" y1="18" x2="12.01" y2="18" />
@@ -680,69 +692,120 @@
   </div>
 
   <script>
-    /* --- GERÇEK AVRUPA & ÇORUM HARİTASI (D3 + TOPOJSON) --- */
+    let currentLang = "en";
+    let activeCategory = null;
+
+    /* --- GERÇEK AVRUPA & ÇORUM ANLAŞMALI ÜLKELER HARİTASI --- */
     async function renderRealEuropeMap() {
       const svg = d3.select("#europe-map");
+      svg.selectAll("*").remove();
+
       const width = 500;
       const height = 280;
 
-      // Avrupa ve Türkiye'yi ideal kadrajlayan Mercator projeksiyonu
+      // Portekiz'den Çorum'a kadar tüm ülkeleri eksiksiz kadrajlayan projeksiyon
       const projection = d3.geoMercator()
-        .center([16.5, 48.2])
-        .scale(430)
-        .translate([width * 0.45, height * 0.48]);
+        .center([14.0, 46.8])
+        .scale(385)
+        .translate([width * 0.49, height * 0.53]);
 
       const path = d3.geoPath().projection(projection);
+
+      // Sırasıyla anlaşmalı 6 ülke (ISO-3166 sayısal kodları ve merkez koordinatları)
+      const partnerCountries = [
+        { id: "620", en: "Portugal",  tr: "Portekiz",    coords: [-8.2245, 39.3999], lift: 42, dx: -7, dy: 13,  anchor: "end" },
+        { id: "348", en: "Hungary",   tr: "Macaristan",  coords: [19.5033, 47.1625], lift: 32, dx: 7,  dy: -6,  anchor: "start" },
+        { id: "191", en: "Croatia",   tr: "Hırvatistan", coords: [15.9819, 45.8150], lift: 18, dx: -7, dy: -3,  anchor: "end" },
+        { id: "380", en: "Italy",     tr: "İtalya",      coords: [12.5674, 42.8333], lift: 8,  dx: -7, dy: 13,  anchor: "end" },
+        { id: "642", en: "Romania",   tr: "Romanya",     coords: [24.9668, 45.9432], lift: 22, dx: 7,  dy: 12,  anchor: "start" },
+        { id: "616", en: "Poland",    tr: "Polonya",     coords: [19.1451, 51.9194], lift: 38, dx: 0,  dy: -10, anchor: "middle" }
+      ];
+
+      const partnerIds = new Set(partnerCountries.map((c) => c.id));
+
+      // Ok ucu (Arrowhead) tanımı
+      const defs = svg.append("defs");
+      defs.append("marker")
+        .attr("id", "partner-arrow")
+        .attr("viewBox", "0 0 10 10")
+        .attr("refX", 7.5)
+        .attr("refY", 5)
+        .attr("markerWidth", 5.5)
+        .attr("markerHeight", 5.5)
+        .attr("orient", "auto")
+        .append("path")
+        .attr("d", "M 0 1.5 L 9 5 L 0 8.5 z")
+        .attr("fill", "#7a1228");
 
       try {
         const world = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
         const countries = topojson.feature(world, world.objects.countries).features;
 
-        // Ülke sınırları (Türkiye altın tonunda, Avrupa ülkeleri sıcak kum tonunda)
-        svg.append("g")
+        // Ülke sınırları
+        const countryPaths = svg.append("g")
           .selectAll("path")
           .data(countries)
           .join("path")
           .attr("d", path)
+          .attr("class", (d) => `map-country country-${String(d.id)}`)
           .attr("fill", (d) => (String(d.id) === "792" ? "#cfa968" : "#e3d5ba"))
           .attr("stroke", "#faf4e6")
           .attr("stroke-width", 0.75);
 
-        // Gerçek koordinatlar [boylam, enlem]
         const corumCoords = [34.9537, 40.5506];
         const corumPt = projection(corumCoords);
 
-        const europeanHubs = [
-          { name: "Brussels", coords: [4.3517, 50.8503] },
-          { name: "Berlin", coords: [13.4050, 52.5200] },
-          { name: "Paris", coords: [2.3522, 48.8566] },
-          { name: "Rome", coords: [12.4964, 41.9028] }
-        ];
+        const arcsGroup = svg.append("g");
+        const labelsGroup = svg.append("g");
 
-        // Çorum'dan Avrupa merkezlerine kavisli Erasmus+ bağlantı yayları
-        const arcsGroup = svg.append("g")
-          .attr("fill", "none")
-          .attr("stroke", "#7a1228")
-          .attr("stroke-width", 1.35)
-          .attr("stroke-dasharray", "3 3")
-          .attr("opacity", 0.68);
-
-        europeanHubs.forEach((hub) => {
-          const pt = projection(hub.coords);
+        const arcItems = partnerCountries.map((country) => {
+          const pt = projection(country.coords);
           const midX = (corumPt[0] + pt[0]) / 2;
-          const midY = Math.min(corumPt[1], pt[1]) - 26;
-          arcsGroup.append("path")
-            .attr("d", `M${corumPt[0]},${corumPt[1]} Q${midX},${midY} ${pt[0]},${pt[1]}`);
+          const midY = Math.min(corumPt[1], pt[1]) - country.lift;
 
-          svg.append("circle")
+          const arcPath = arcsGroup.append("path")
+            .attr("class", "partner-arc")
+            .attr("d", `M${corumPt[0]},${corumPt[1]} Q${midX},${midY} ${pt[0]},${pt[1]}`)
+            .attr("fill", "none")
+            .attr("stroke", "#7a1228")
+            .attr("stroke-width", 1.55)
+            .attr("opacity", 0);
+
+          const totalLen = arcPath.node().getTotalLength();
+          arcPath
+            .attr("stroke-dasharray", `${totalLen} ${totalLen}`)
+            .attr("stroke-dashoffset", totalLen);
+
+          // Hedef ülke üzerindeki nokta
+          const dot = labelsGroup.append("circle")
+            .attr("class", "partner-marker")
             .attr("cx", pt[0])
             .attr("cy", pt[1])
-            .attr("r", 3)
+            .attr("r", 3.4)
             .attr("fill", "#7a1228")
-            .attr("opacity", 0.72);
+            .attr("stroke", "#ffffff")
+            .attr("stroke-width", 1.1)
+            .attr("opacity", 0);
+
+          // Hedef ülke etiketi
+          const label = labelsGroup.append("text")
+            .attr("class", "map-label-halo map-country-label")
+            .attr("data-en", country.en)
+            .attr("data-tr", country.tr)
+            .attr("x", pt[0] + country.dx)
+            .attr("y", pt[1] + country.dy)
+            .attr("text-anchor", country.anchor)
+            .attr("font-family", "Inter, sans-serif")
+            .attr("font-size", "10.5px")
+            .attr("font-weight", "700")
+            .attr("fill", "#560b1b")
+            .attr("opacity", 0)
+            .text(currentLang === "tr" ? country.tr : country.en);
+
+          return { country, arcPath, totalLen, dot, label };
         });
 
-        // Çorum İşaretçisi (Dış hale + Bordo nokta + Etiket)
+        // Çorum Merkez İşaretçisi
         svg.append("circle")
           .attr("cx", corumPt[0])
           .attr("cy", corumPt[1])
@@ -759,15 +822,58 @@
           .attr("stroke-width", 1.6);
 
         svg.append("text")
-          .attr("x", corumPt[0] - 4)
-          .attr("y", corumPt[1] - 13)
+          .attr("x", corumPt[0])
+          .attr("y", corumPt[1] - 12)
           .attr("text-anchor", "middle")
           .attr("font-family", "Inter, sans-serif")
-          .attr("font-size", "13.5px")
+          .attr("font-size", "13px")
           .attr("font-weight", "800")
           .attr("fill", "#560b1b")
           .attr("class", "map-label-halo")
           .text("Çorum");
+
+        // Sırasıyla Ok Animasyonu (Portekiz -> Macaristan -> Hırvatistan -> İtalya -> Romanya -> Polonya)
+        function playSequentialArrows() {
+          countryPaths
+            .filter((d) => partnerIds.has(String(d.id)))
+            .attr("fill", "#e3d5ba");
+
+          arcItems.forEach(({ arcPath, totalLen, dot, label }) => {
+            arcPath
+              .interrupt()
+              .attr("marker-end", null)
+              .attr("opacity", 0)
+              .attr("stroke-dashoffset", totalLen);
+            dot.interrupt().attr("opacity", 0);
+            label.interrupt().attr("opacity", 0);
+          });
+
+          const stepDelay = 750;
+          const drawDuration = 650;
+
+          arcItems.forEach(({ country, arcPath, dot, label }, index) => {
+            const delay = index * stepDelay;
+
+            arcPath
+              .transition()
+              .delay(delay)
+              .duration(50)
+              .attr("opacity", 0.88)
+              .transition()
+              .duration(drawDuration)
+              .ease(d3.easeCubicInOut)
+              .attr("stroke-dashoffset", 0)
+              .on("end", () => {
+                arcPath.attr("marker-end", "url(#partner-arrow)");
+                svg.select(`.country-${country.id}`).attr("fill", "#dfb97a");
+                dot.transition().duration(220).attr("opacity", 1);
+                label.transition().duration(250).attr("opacity", 1);
+              });
+          });
+        }
+
+        playSequentialArrows();
+        setInterval(playSequentialArrows, 9500);
       } catch (err) {
         console.error("Map load error:", err);
       }
@@ -776,9 +882,6 @@
     renderRealEuropeMap();
 
     /* --- ÇOK DİLLİ İÇERİK & MODAL --- */
-    let currentLang = "en";
-    let activeCategory = null;
-
     const translations = {
       en: {
         org: "HITIT UNIVERSITY<br />FACULTY OF SPORT SCIENCES",
@@ -805,7 +908,7 @@
         euTitle: "From Çorum<br />to Europe.",
         euDesc: "Inclusion, coaching mobility &amp; diversity through sport and learning.",
         footerUnit: "Hitit University SBF",
-        footerRole: "International &amp; Project Coordination"
+        footerRole: "Department of Physical Education and Sports"
       },
       tr: {
         org: "HİTİT ÜNİVERSİTESİ<br />SPOR BİLİMLERİ FAKÜLTESİ",
@@ -832,7 +935,7 @@
         euTitle: "Çorum’dan<br />Avrupa’ya.",
         euDesc: "Spor ve öğrenme yoluyla kapsayıcılık, hareketlilik ve çeşitlilik.",
         footerUnit: "Hitit Üniversitesi SBF",
-        footerRole: "Proje ve Dış İlişkiler Koordinasyonu"
+        footerRole: "Beden Eğitimi ve Spor Bölümü"
       }
     };
 
@@ -1034,6 +1137,11 @@
         if (translations[lang][key]) {
           el.innerHTML = translations[lang][key];
         }
+      });
+
+      document.querySelectorAll(".map-country-label").forEach((el) => {
+        const labelText = el.getAttribute(`data-${lang}`);
+        if (labelText) el.textContent = labelText;
       });
 
       if (activeCategory) {
