@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Gerçek Avrupa & Türkiye Haritası için D3 + TopoJSON -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <style>
     :root {
       /* Hitit Üniversitesi Kurumsal Renk Paleti */
@@ -239,15 +242,15 @@
       color: var(--hitit-gold);
     }
 
-    /* AVRUPA & HARİTA BÖLÜMÜ */
+    /* AVRUPA & GERÇEK HARİTA BÖLÜMÜ */
     .europe-banner {
       background-color: var(--hitit-cream);
       border-top: 1px solid var(--hitit-sand);
-      padding: 44px 56px;
+      padding: 28px 56px;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 0.9fr 1.25fr;
       align-items: center;
-      gap: 32px;
+      gap: 24px;
       position: relative;
       overflow: hidden;
     }
@@ -264,23 +267,30 @@
     .europe-desc {
       font-size: 16px;
       color: #4a353a;
-      max-width: 380px;
+      max-width: 340px;
       line-height: 1.5;
     }
 
     .map-container {
       position: relative;
       width: 100%;
+      min-height: 240px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    .map-container svg {
+    #europe-map {
       width: 100%;
-      max-width: 420px;
       height: auto;
       display: block;
+    }
+
+    .map-label-halo {
+      paint-order: stroke;
+      stroke: var(--hitit-cream);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
     }
 
     /* FOOTER İLETİŞİM ŞERİDİ */
@@ -482,6 +492,8 @@
       }
       .europe-banner {
         grid-template-columns: 1fr;
+        padding-top: 32px;
+        padding-bottom: 24px;
       }
     }
 
@@ -615,7 +627,7 @@
       </article>
     </section>
 
-    <!-- ALT ALTIN/KREM HARİTA BÖLÜMÜ -->
+    <!-- ALT GERÇEK AVRUPA & TÜRKİYE HARİTASI BÖLÜMÜ -->
     <section class="europe-banner">
       <div>
         <h2 class="europe-title" data-i18n="euTitle">
@@ -626,35 +638,8 @@
         </p>
       </div>
 
-      <!-- Stilize Avrupa & Türkiye Konum Haritası (SVG) -->
-      <div class="map-container" aria-label="Map showing Çorum, Türkiye connected to Europe">
-        <svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg">
-          <g fill="#dfd0b2">
-            <path d="M185,18 L215,10 L238,24 L232,58 L208,68 L196,52 Z" />
-            <path d="M92,118 L118,96 L152,86 L192,82 L228,88 L254,104 L248,136 L215,148 L186,144 L165,164 L148,158 L138,140 L108,144 L86,136 Z" />
-            <path d="M62,150 L96,146 L104,174 L72,182 L56,168 Z" />
-            <path d="M158,144 L172,146 L186,176 L176,184 L162,162 Z" />
-            <path d="M198,142 L238,138 L252,166 L228,186 L212,172 Z" />
-            <path d="M242,74 L315,64 L342,115 L298,142 L252,134 Z" />
-            <path d="M258,174 L358,168 L372,196 L262,202 L250,188 Z" fill="#cfa968" />
-          </g>
-
-          <g fill="none" stroke="#7a1228" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.72">
-            <path d="M304,179 Q235,115 132,116" />
-            <path d="M304,179 Q255,120 198,108" />
-            <path d="M304,179 Q265,145 224,154" />
-          </g>
-
-          <circle cx="132" cy="116" r="3.5" fill="#7a1228" opacity="0.75" />
-          <circle cx="198" cy="108" r="3.5" fill="#7a1228" opacity="0.75" />
-          <circle cx="224" cy="154" r="3.5" fill="#7a1228" opacity="0.75" />
-
-          <circle cx="304" cy="179" r="10" fill="#7a1228" opacity="0.22" />
-          <circle cx="304" cy="179" r="5" fill="#7a1228" stroke="#ffffff" stroke-width="1.5" />
-          <text x="294" y="166" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#560b1b" text-anchor="middle">
-            Çorum
-          </text>
-        </svg>
+      <div class="map-container" aria-label="Real vector map of Europe and Türkiye highlighting Çorum">
+        <svg id="europe-map" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
     </section>
 
@@ -662,7 +647,7 @@
     <footer class="footer">
       <div class="footer-person">
         <strong data-i18n="footerUnit">Hitit University SBF</strong>
-        <span data-i18n="footerRole">International &amp; Project Coordination</span>
+        <span data-i18n="footerRole">Department of Physical Education and Sports</span>
       </div>
 
       <a class="footer-contact" href="mailto:sbf@hitit.edu.tr">
@@ -670,7 +655,7 @@
           <rect x="2" y="4" width="20" height="16" rx="2" />
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         </svg>
-        <span>sbf@hitit.edu.tr</span>
+        <span>mehmetkemalaydin@hitit.edu.tr</span>
       </a>
 
       <a class="footer-contact" href="tel:+903642193750">
@@ -678,7 +663,7 @@
           <rect x="6" y="2" width="12" height="20" rx="2" />
           <line x1="12" y1="18" x2="12.01" y2="18" />
         </svg>
-        <span>+90 364 219 37 50</span>
+        <span>+90 364 219 23 10</span>
       </a>
     </footer>
   </main>
@@ -695,6 +680,102 @@
   </div>
 
   <script>
+    /* --- GERÇEK AVRUPA & ÇORUM HARİTASI (D3 + TOPOJSON) --- */
+    async function renderRealEuropeMap() {
+      const svg = d3.select("#europe-map");
+      const width = 500;
+      const height = 280;
+
+      // Avrupa ve Türkiye'yi ideal kadrajlayan Mercator projeksiyonu
+      const projection = d3.geoMercator()
+        .center([16.5, 48.2])
+        .scale(430)
+        .translate([width * 0.45, height * 0.48]);
+
+      const path = d3.geoPath().projection(projection);
+
+      try {
+        const world = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+        const countries = topojson.feature(world, world.objects.countries).features;
+
+        // Ülke sınırları (Türkiye altın tonunda, Avrupa ülkeleri sıcak kum tonunda)
+        svg.append("g")
+          .selectAll("path")
+          .data(countries)
+          .join("path")
+          .attr("d", path)
+          .attr("fill", (d) => (String(d.id) === "792" ? "#cfa968" : "#e3d5ba"))
+          .attr("stroke", "#faf4e6")
+          .attr("stroke-width", 0.75);
+
+        // Gerçek koordinatlar [boylam, enlem]
+        const corumCoords = [34.9537, 40.5506];
+        const corumPt = projection(corumCoords);
+
+        const europeanHubs = [
+          { name: "Brussels", coords: [4.3517, 50.8503] },
+          { name: "Berlin", coords: [13.4050, 52.5200] },
+          { name: "Paris", coords: [2.3522, 48.8566] },
+          { name: "Rome", coords: [12.4964, 41.9028] }
+        ];
+
+        // Çorum'dan Avrupa merkezlerine kavisli Erasmus+ bağlantı yayları
+        const arcsGroup = svg.append("g")
+          .attr("fill", "none")
+          .attr("stroke", "#7a1228")
+          .attr("stroke-width", 1.35)
+          .attr("stroke-dasharray", "3 3")
+          .attr("opacity", 0.68);
+
+        europeanHubs.forEach((hub) => {
+          const pt = projection(hub.coords);
+          const midX = (corumPt[0] + pt[0]) / 2;
+          const midY = Math.min(corumPt[1], pt[1]) - 26;
+          arcsGroup.append("path")
+            .attr("d", `M${corumPt[0]},${corumPt[1]} Q${midX},${midY} ${pt[0]},${pt[1]}`);
+
+          svg.append("circle")
+            .attr("cx", pt[0])
+            .attr("cy", pt[1])
+            .attr("r", 3)
+            .attr("fill", "#7a1228")
+            .attr("opacity", 0.72);
+        });
+
+        // Çorum İşaretçisi (Dış hale + Bordo nokta + Etiket)
+        svg.append("circle")
+          .attr("cx", corumPt[0])
+          .attr("cy", corumPt[1])
+          .attr("r", 11)
+          .attr("fill", "#7a1228")
+          .attr("opacity", 0.22);
+
+        svg.append("circle")
+          .attr("cx", corumPt[0])
+          .attr("cy", corumPt[1])
+          .attr("r", 5.2)
+          .attr("fill", "#7a1228")
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 1.6);
+
+        svg.append("text")
+          .attr("x", corumPt[0] - 4)
+          .attr("y", corumPt[1] - 13)
+          .attr("text-anchor", "middle")
+          .attr("font-family", "Inter, sans-serif")
+          .attr("font-size", "13.5px")
+          .attr("font-weight", "800")
+          .attr("fill", "#560b1b")
+          .attr("class", "map-label-halo")
+          .text("Çorum");
+      } catch (err) {
+        console.error("Map load error:", err);
+      }
+    }
+
+    renderRealEuropeMap();
+
+    /* --- ÇOK DİLLİ İÇERİK & MODAL --- */
     let currentLang = "en";
     let activeCategory = null;
 
