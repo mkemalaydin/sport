@@ -23,6 +23,7 @@
       --text-main: #23171a;
       --text-muted: #5c494e;
       --white: #ffffff;
+      --fs: 1;
     }
 
     * {
@@ -37,6 +38,31 @@
       color: var(--text-main);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Klavye Odak Çerçevesi */
+    :focus-visible {
+      outline: 3px solid var(--hitit-gold);
+      outline-offset: 3px;
+    }
+
+    /* İçeriğe Atla Bağlantısı */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      background: var(--hitit-gold);
+      color: var(--hitit-burgundy-deep);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      z-index: 2000;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
     }
 
     /* Sayfa Konteyneri */
@@ -62,7 +88,7 @@
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #f3e8ea;
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       font-weight: 600;
       letter-spacing: 0.06em;
       padding: 4px 10px;
@@ -101,7 +127,6 @@
       gap: 16px;
     }
 
-    /* Düz beyaz yuvarlatılmış dikdörtgen logo zemini */
     .logo-box {
       background-color: var(--white);
       padding: 8px 14px;
@@ -120,7 +145,7 @@
     }
 
     .org-name {
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -129,7 +154,7 @@
     }
 
     .loc-badge {
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -137,7 +162,7 @@
     }
 
     .hero-title {
-      font-size: clamp(2.2rem, 5vw, 3.45rem);
+      font-size: calc(clamp(2.2rem, 5vw, 3.45rem) * var(--fs));
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.02em;
@@ -147,13 +172,13 @@
     }
 
     .hero-subtitle {
-      font-size: 16.5px;
+      font-size: calc(16.5px * var(--fs));
       font-weight: 400;
       color: #f5e6e9;
       max-width: 740px;
     }
 
-    /* 2x2 AKTİVİTE KARTLARI */
+    /* AKTİVİTE KARTLARI (4 + 1 GENİŞ ERASMUS+ KARTI) */
     .activities {
       padding: 48px 56px 52px;
       display: grid;
@@ -164,6 +189,27 @@
 
     .activity-card {
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      border-radius: 6px;
+    }
+
+    /* 5. Kart: Tam Genişlik Yatay Kart */
+    .activity-card-wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      padding-top: 28px;
+      border-top: 1px solid #ece3e5;
+    }
+
+    .activity-card-wide .card-img-wrap {
+      margin-bottom: 0;
+    }
+
+    .card-content {
       display: flex;
       flex-direction: column;
     }
@@ -197,7 +243,7 @@
       bottom: 10px;
       background: rgba(61, 7, 19, 0.82);
       color: #fff8eb;
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 4px;
@@ -206,7 +252,7 @@
     }
 
     .card-title {
-      font-size: 23px;
+      font-size: calc(23px * var(--fs));
       font-weight: 800;
       color: var(--hitit-burgundy);
       letter-spacing: 0.02em;
@@ -215,21 +261,21 @@
     }
 
     .card-desc {
-      font-size: 15px;
+      font-size: calc(15px * var(--fs));
       color: var(--text-main);
       line-height: 1.5;
     }
 
     .card-tags {
       margin-top: 8px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .card-more {
       margin-top: 10px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
       font-weight: 700;
       color: var(--hitit-burgundy);
       display: inline-flex;
@@ -256,7 +302,7 @@
     }
 
     .europe-title {
-      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      font-size: calc(clamp(1.9rem, 3.6vw, 2.65rem) * var(--fs));
       font-weight: 800;
       color: var(--hitit-burgundy-dark);
       line-height: 1.12;
@@ -265,7 +311,7 @@
     }
 
     .europe-desc {
-      font-size: 16px;
+      font-size: calc(16px * var(--fs));
       color: #4a353a;
       max-width: 340px;
       line-height: 1.5;
@@ -308,7 +354,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 14px;
+      font-size: calc(14px * var(--fs));
     }
 
     .footer-person strong {
@@ -384,7 +430,7 @@
     }
 
     .modal-header h3 {
-      font-size: 19px;
+      font-size: calc(19px * var(--fs));
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -427,7 +473,7 @@
     }
 
     .story-meta {
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       font-weight: 700;
       color: var(--hitit-gold);
       text-transform: uppercase;
@@ -436,7 +482,7 @@
     }
 
     .story-title {
-      font-size: 17px;
+      font-size: calc(17px * var(--fs));
       font-weight: 800;
       color: var(--hitit-burgundy-dark);
       margin-bottom: 8px;
@@ -444,7 +490,7 @@
     }
 
     .story-text {
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs));
       color: var(--text-main);
       line-height: 1.6;
       margin-bottom: 14px;
@@ -477,6 +523,295 @@
       transform: scale(1.03);
     }
 
+    /* --- ERİŞİLEBİLİRLİK BUTONU & PANELİ --- */
+    .a11y-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1200;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--hitit-burgundy);
+      color: var(--white);
+      border: 2.5px solid var(--hitit-gold);
+      box-shadow: 0 8px 24px rgba(61, 7, 19, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .a11y-fab:hover {
+      background: var(--hitit-burgundy-dark);
+      transform: scale(1.06);
+    }
+
+    .a11y-fab svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .a11y-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 86px;
+      z-index: 1200;
+      width: 310px;
+      max-width: calc(100vw - 32px);
+      background: #ffffff;
+      color: #23171a;
+      border-radius: 12px;
+      border: 1.5px solid #e2d4d7;
+      box-shadow: 0 18px 46px rgba(35, 10, 16, 0.28);
+      overflow: hidden;
+      display: none;
+      font-size: 14px;
+    }
+
+    .a11y-panel.open {
+      display: block;
+    }
+
+    .a11y-panel-header {
+      background: var(--hitit-burgundy);
+      color: #ffffff;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--hitit-gold);
+    }
+
+    .a11y-panel-header h2 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .a11y-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .a11y-close:hover {
+      background: var(--hitit-gold);
+      color: var(--hitit-burgundy-deep);
+    }
+
+    .a11y-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .a11y-font-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #faf6f7;
+      border: 1px solid #e7dcdf;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .a11y-font-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #3d0713;
+    }
+
+    .a11y-font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .a11y-mini-btn {
+      background: #ffffff;
+      border: 1px solid #cbb9bd;
+      color: #3d0713;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .a11y-mini-btn:hover {
+      background: var(--hitit-burgundy);
+      color: #ffffff;
+      border-color: var(--hitit-burgundy);
+    }
+
+    .a11y-scale-val {
+      min-width: 42px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5c494e;
+    }
+
+    .a11y-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .a11y-toggle {
+      background: #faf6f7;
+      border: 1.5px solid #e5d8db;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      color: #23171a;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      transition: all 0.18s ease;
+    }
+
+    .a11y-toggle:hover {
+      border-color: var(--hitit-burgundy);
+    }
+
+    .a11y-toggle[aria-pressed="true"] {
+      background: var(--hitit-burgundy);
+      color: #ffffff;
+      border-color: var(--hitit-gold);
+      box-shadow: inset 0 0 0 1px var(--hitit-gold);
+    }
+
+    .a11y-reset {
+      margin-top: 2px;
+      background: transparent;
+      border: 1px dashed #b9a4a8;
+      color: #560b1b;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .a11y-reset:hover {
+      background: #f5ebed;
+      border-color: var(--hitit-burgundy);
+    }
+
+    /* --- ERİŞİLEBİLİRLİK MODLARI --- */
+    body.a11y-contrast {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    body.a11y-contrast .page-wrapper,
+    body.a11y-contrast .activities,
+    body.a11y-contrast .europe-banner,
+    body.a11y-contrast .modal-box {
+      background: #0d0d0d !important;
+      color: #ffffff !important;
+      border-color: #ffea00 !important;
+    }
+
+    body.a11y-contrast .activity-card-wide {
+      border-top-color: #ffea00 !important;
+    }
+
+    body.a11y-contrast .lang-bar,
+    body.a11y-contrast .hero,
+    body.a11y-contrast .footer,
+    body.a11y-contrast .modal-header {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-color: #ffea00 !important;
+    }
+
+    body.a11y-contrast .card-title,
+    body.a11y-contrast .card-more,
+    body.a11y-contrast .europe-title,
+    body.a11y-contrast .story-title,
+    body.a11y-contrast .story-meta,
+    body.a11y-contrast .loc-badge,
+    body.a11y-contrast .footer-contact {
+      color: #ffea00 !important;
+    }
+
+    body.a11y-contrast .card-desc,
+    body.a11y-contrast .card-tags,
+    body.a11y-contrast .europe-desc,
+    body.a11y-contrast .story-text,
+    body.a11y-contrast .hero-subtitle,
+    body.a11y-contrast .footer-person span {
+      color: #f5f5f5 !important;
+    }
+
+    body.a11y-contrast .card-img-wrap {
+      border-bottom-color: #ffea00 !important;
+    }
+
+    body.a11y-contrast .map-label-halo {
+      stroke: #0d0d0d !important;
+      fill: #ffea00 !important;
+    }
+
+    body.a11y-grayscale .page-wrapper,
+    body.a11y-grayscale .modal-box {
+      filter: grayscale(100%);
+    }
+
+    body.a11y-readable .page-wrapper,
+    body.a11y-readable .modal-box {
+      letter-spacing: 0.04em;
+      word-spacing: 0.14em;
+      line-height: 1.85;
+    }
+
+    body.a11y-readable .card-desc,
+    body.a11y-readable .hero-subtitle,
+    body.a11y-readable .europe-desc,
+    body.a11y-readable .story-text {
+      line-height: 1.85;
+    }
+
+    body.a11y-links a,
+    body.a11y-links .lang-btn,
+    body.a11y-links .activity-card {
+      outline: 2.5px solid #c59b27 !important;
+      outline-offset: 4px;
+    }
+
+    body.a11y-links a,
+    body.a11y-links .card-more {
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+    }
+
+    body.a11y-no-motion *,
+    body.a11y-no-motion *::before,
+    body.a11y-no-motion *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    body.a11y-no-motion .activity-card:hover .card-img-wrap img,
+    body.a11y-no-motion .story-gallery a:hover img {
+      transform: none !important;
+    }
+
     /* MOBİL & YAZDIRMA UYUMU */
     @media (max-width: 768px) {
       .page-wrapper {
@@ -493,6 +828,14 @@
       .activities {
         grid-template-columns: 1fr;
         gap: 32px;
+      }
+      .activity-card-wide {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-top: 24px;
+      }
+      .activity-card-wide .card-img-wrap {
+        margin-bottom: 16px;
       }
       .europe-banner {
         grid-template-columns: 1fr;
@@ -512,7 +855,10 @@
       .lang-bar,
       .photo-badge,
       .card-more,
-      .modal-overlay {
+      .modal-overlay,
+      .a11y-fab,
+      .a11y-panel,
+      .skip-link {
         display: none !important;
       }
       .partner-arc {
@@ -528,7 +874,9 @@
 </head>
 <body>
 
-  <main class="page-wrapper">
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+
+  <main class="page-wrapper" id="main-content">
     <!-- Dil Değiştirme Çubuğu -->
     <div class="lang-bar">
       <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
@@ -560,20 +908,20 @@
       </p>
     </header>
 
-    <!-- 2x2 FAALİYET ALANLARI -->
+    <!-- FAALİYET ALANLARI (5 KART) -->
     <section class="activities" aria-label="Faculty Activities">
       <!-- 1. KART: SPORT -->
-      <article class="activity-card" onclick="openModal('sport')" role="button" tabindex="0">
+      <article class="activity-card" onclick="openModal('sport')" onkeydown="handleCardKey(event, 'sport')" role="button" tabindex="0">
         <div class="card-img-wrap">
           <img
             src="https://cdn.hitit.edu.tr/sbf/images/original/1000488322-20261117152648951.jpg"
             alt="WAKO European Kickboxing Champion Samet Akan"
           />
-          <span class="photo-badge" data-i18n="c1Badge">7 Photos · 3 Highlights</span>
+          <span class="photo-badge" data-i18n="c1Badge">10 Photos · 4 Highlights</span>
         </div>
         <h2 class="card-title" data-i18n="c1Title">SPORT</h2>
         <p class="card-desc" data-i18n="c1Desc">
-          European Kickboxing gold, 19 ÜNİLİG Bowling medals, and national wrestling titles.
+          European Kickboxing gold, back-to-back national bowling medal hauls (19 &amp; 17 medals), and wrestling titles.
         </p>
         <p class="card-tags" data-i18n="c1Tags">
           WAKO Europe · ÜNİLİG Bowling · Freestyle Wrestling
@@ -582,26 +930,26 @@
       </article>
 
       <!-- 2. KART: YOUTH & OUTDOOR -->
-      <article class="activity-card" onclick="openModal('outdoor')" role="button" tabindex="0">
+      <article class="activity-card" onclick="openModal('outdoor')" onkeydown="handleCardKey(event, 'outdoor')" role="button" tabindex="0">
         <div class="card-img-wrap">
           <img
             src="https://cdn.hitit.edu.tr/sbf/images/original/whatsapp-image-2026-03-07-at-160249-20260307160527475.jpeg"
             alt="Erciyes Ski Training Camp"
           />
-          <span class="photo-badge" data-i18n="c2Badge">6 Photos · 3 Highlights</span>
+          <span class="photo-badge" data-i18n="c2Badge">7 Photos · 3 Highlights</span>
         </div>
         <h2 class="card-title" data-i18n="c2Title">YOUTH &amp; OUTDOOR</h2>
         <p class="card-desc" data-i18n="c2Desc">
-          Erciyes ski training camps, Kaçkar (3,937 m) international ascent, and campus orienteering.
+          Erciyes ski camps, applied water sports &amp; equestrianism courses for career readiness, and campus orienteering.
         </p>
         <p class="card-tags" data-i18n="c2Tags">
-          Erciyes Skiing · Kaçkar Summit · Student Club Orienteering
+          Erciyes Skiing · Water Sports &amp; Equestrianism · Orienteering
         </p>
         <span class="card-more" data-i18n="moreBtn">View highlights &amp; gallery →</span>
       </article>
 
       <!-- 3. KART: INCLUSION -->
-      <article class="activity-card" onclick="openModal('inclusion')" role="button" tabindex="0">
+      <article class="activity-card" onclick="openModal('inclusion')" onkeydown="handleCardKey(event, 'inclusion')" role="button" tabindex="0">
         <div class="card-img-wrap">
           <img
             src="https://cdn.hitit.edu.tr/sbf/images/original/03-golbol-uygulamasi-20261204113716916.jpg"
@@ -620,22 +968,43 @@
       </article>
 
       <!-- 4. KART: EDUCATION & COMMUNITY -->
-      <article class="activity-card" onclick="openModal('education')" role="button" tabindex="0">
+      <article class="activity-card" onclick="openModal('education')" onkeydown="handleCardKey(event, 'education')" role="button" tabindex="0">
         <div class="card-img-wrap">
           <img
             src="https://cdn.hitit.edu.tr/sbf/images/original/whatsapp-image-2026-11-17-at-142333-1-20261117142439296.jpeg"
             alt="Coaching Accreditation and Red Crescent Awareness Training"
           />
-          <span class="photo-badge" data-i18n="c4Badge">4 Photos · 3 Highlights</span>
+          <span class="photo-badge" data-i18n="c4Badge">11 Photos · 5 Highlights</span>
         </div>
         <h2 class="card-title" data-i18n="c4Title">EDUCATION &amp; COMMUNITY</h2>
         <p class="card-desc" data-i18n="c4Desc">
-          SPORAK-accredited coaching education, 5-level national standards, and Red Crescent volunteering.
+          SPORAK-accredited coaching education, 5-level MYK standards, campus sports festivals, and Red Crescent volunteering.
         </p>
         <p class="card-tags" data-i18n="c4Tags">
-          SPORAK Accredited · MYK Standards · Turkish Red Crescent
+          SPORAK Accredited · Sports Festivals · Turkish Red Crescent
         </p>
         <span class="card-more" data-i18n="moreBtn">View highlights &amp; gallery →</span>
+      </article>
+
+      <!-- 5. KART: INTERNATIONAL & ERASMUS+ -->
+      <article class="activity-card activity-card-wide" onclick="openModal('erasmus')" onkeydown="handleCardKey(event, 'erasmus')" role="button" tabindex="0">
+        <div class="card-img-wrap">
+          <img
+            src="https://cdn.hitit.edu.tr/uzem/images/original/66894_2412251029991.jpg"
+            alt="ERASMUS+ Sport Info Day 2025 in Brussels"
+          />
+          <span class="photo-badge" data-i18n="c5Badge">3 Photos · 2 Highlights</span>
+        </div>
+        <div class="card-content">
+          <h2 class="card-title" data-i18n="c5Title">INTERNATIONAL &amp; ERASMUS+</h2>
+          <p class="card-desc" data-i18n="c5Desc">
+            EACEA Erasmus+ Sport Info Day representation in Brussels and European staff teaching mobility with the Hungarian University of Sports Science.
+          </p>
+          <p class="card-tags" data-i18n="c5Tags">
+            Brussels EACEA · Hungary Staff Mobility · European Partnerships
+          </p>
+          <span class="card-more" data-i18n="moreBtn">View highlights &amp; gallery →</span>
+        </div>
       </article>
     </section>
 
@@ -663,7 +1032,7 @@
       </div>
 
       <a class="footer-contact" href="mailto:mehmetkemalaydin@hitit.edu.tr">
-        <svg class="footer-icon" viewBox="0 0 24 24">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="2" />
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         </svg>
@@ -671,7 +1040,7 @@
       </a>
 
       <a class="footer-contact" href="tel:+905326367730">
-        <svg class="footer-icon" viewBox="0 0 24 24">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="6" y="2" width="12" height="20" rx="2" />
           <line x1="12" y1="18" x2="12.01" y2="18" />
         </svg>
@@ -680,12 +1049,75 @@
     </footer>
   </main>
 
+  <!-- ERİŞİLEBİLİRLİK BUTONU -->
+  <button
+    class="a11y-fab"
+    id="a11yFab"
+    type="button"
+    aria-label="Accessibility Options"
+    aria-expanded="false"
+    aria-controls="a11yPanel"
+    onclick="toggleA11yPanel()"
+    title="Accessibility / Erişilebilirlik"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="4.2" r="2.1" />
+      <path d="M4.5 7.8a1 1 0 0 1 1-1h13a1 1 0 1 1 0 2H14v4.4l2.7 6.8a1 1 0 1 1-1.85.74L12.6 15.1h-1.2l-2.25 5.64a1 1 0 0 1-1.85-.74L10 13.2V8.8H5.5a1 1 0 0 1-1-1z" />
+    </svg>
+  </button>
+
+  <!-- ERİŞİLEBİLİRLİK PANELİ -->
+  <aside
+    class="a11y-panel"
+    id="a11yPanel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="a11yPanelTitle"
+  >
+    <div class="a11y-panel-header">
+      <h2 id="a11yPanelTitle" data-i18n="a11yTitle">Accessibility</h2>
+      <button class="a11y-close" type="button" onclick="toggleA11yPanel(false)" aria-label="Close accessibility menu">&times;</button>
+    </div>
+    <div class="a11y-body">
+      <div class="a11y-font-row">
+        <span class="a11y-font-label" data-i18n="a11yFont">Text Size</span>
+        <div class="a11y-font-controls">
+          <button class="a11y-mini-btn" type="button" onclick="changeFontScale(-0.1)" aria-label="Decrease text size">A-</button>
+          <span class="a11y-scale-val" id="a11yScaleVal">100%</span>
+          <button class="a11y-mini-btn" type="button" onclick="changeFontScale(0.1)" aria-label="Increase text size">A+</button>
+        </div>
+      </div>
+
+      <div class="a11y-grid">
+        <button class="a11y-toggle" type="button" id="opt-contrast" aria-pressed="false" onclick="toggleA11yOption('contrast')" data-i18n="a11yContrast">
+          High Contrast
+        </button>
+        <button class="a11y-toggle" type="button" id="opt-grayscale" aria-pressed="false" onclick="toggleA11yOption('grayscale')" data-i18n="a11yGrayscale">
+          Grayscale
+        </button>
+        <button class="a11y-toggle" type="button" id="opt-readable" aria-pressed="false" onclick="toggleA11yOption('readable')" data-i18n="a11yReadable">
+          Reading Spacing
+        </button>
+        <button class="a11y-toggle" type="button" id="opt-links" aria-pressed="false" onclick="toggleA11yOption('links')" data-i18n="a11yLinks">
+          Highlight Links
+        </button>
+        <button class="a11y-toggle" type="button" id="opt-noMotion" aria-pressed="false" onclick="toggleA11yOption('noMotion')" style="grid-column: span 2;" data-i18n="a11yMotion">
+          Pause Animations (Map &amp; Effects)
+        </button>
+      </div>
+
+      <button class="a11y-reset" type="button" onclick="resetA11y()" data-i18n="a11yReset">
+        Reset Settings
+      </button>
+    </div>
+  </aside>
+
   <!-- DETAY & GALERİ MODALI -->
   <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBackdrop(event)">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <h3 id="modalTitle">Category</h3>
-        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
@@ -694,6 +1126,93 @@
   <script>
     let currentLang = "en";
     let activeCategory = null;
+    let mapController = null;
+
+    /* --- ERİŞİLEBİLİRLİK DURUM YÖNETİMİ --- */
+    const A11Y_STORAGE_KEY = "hitit_sbf_a11y_v1";
+    const defaultA11y = {
+      scale: 1,
+      contrast: false,
+      grayscale: false,
+      readable: false,
+      links: false,
+      noMotion: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    };
+
+    let a11yState = { ...defaultA11y };
+    try {
+      const saved = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY));
+      if (saved && typeof saved === "object") {
+        a11yState = { ...defaultA11y, ...saved };
+      }
+    } catch (e) {}
+
+    function applyA11yState() {
+      document.documentElement.style.setProperty("--fs", a11yState.scale.toFixed(2));
+      const scaleLabel = document.getElementById("a11yScaleVal");
+      if (scaleLabel) scaleLabel.textContent = `${Math.round(a11yState.scale * 100)}%`;
+
+      document.body.classList.toggle("a11y-contrast", a11yState.contrast);
+      document.body.classList.toggle("a11y-grayscale", a11yState.grayscale);
+      document.body.classList.toggle("a11y-readable", a11yState.readable);
+      document.body.classList.toggle("a11y-links", a11yState.links);
+      document.body.classList.toggle("a11y-no-motion", a11yState.noMotion);
+
+      ["contrast", "grayscale", "readable", "links", "noMotion"].forEach((key) => {
+        const btn = document.getElementById(`opt-${key}`);
+        if (btn) btn.setAttribute("aria-pressed", String(Boolean(a11yState[key])));
+      });
+
+      if (mapController) {
+        if (a11yState.noMotion) {
+          mapController.showStatic();
+        } else {
+          mapController.startLoop();
+        }
+      }
+
+      try {
+        localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(a11yState));
+      } catch (e) {}
+    }
+
+    function toggleA11yPanel(forceState) {
+      const panel = document.getElementById("a11yPanel");
+      const fab = document.getElementById("a11yFab");
+      const isOpen = typeof forceState === "boolean" ? forceState : !panel.classList.contains("open");
+      panel.classList.toggle("open", isOpen);
+      fab.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function changeFontScale(delta) {
+      const next = Math.min(1.3, Math.max(0.85, Number((a11yState.scale + delta).toFixed(2))));
+      a11yState.scale = next;
+      applyA11yState();
+    }
+
+    function toggleA11yOption(key) {
+      a11yState[key] = !a11yState[key];
+      applyA11yState();
+    }
+
+    function resetA11y() {
+      a11yState = {
+        scale: 1,
+        contrast: false,
+        grayscale: false,
+        readable: false,
+        links: false,
+        noMotion: false
+      };
+      applyA11yState();
+    }
+
+    function handleCardKey(e, categoryKey) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(categoryKey);
+      }
+    }
 
     /* --- GERÇEK AVRUPA & ÇORUM ANLAŞMALI ÜLKELER HARİTASI --- */
     async function renderRealEuropeMap() {
@@ -703,7 +1222,6 @@
       const width = 500;
       const height = 280;
 
-      // Portekiz'den Çorum'a kadar tüm ülkeleri eksiksiz kadrajlayan projeksiyon
       const projection = d3.geoMercator()
         .center([14.0, 46.8])
         .scale(385)
@@ -711,7 +1229,6 @@
 
       const path = d3.geoPath().projection(projection);
 
-      // Sırasıyla anlaşmalı 6 ülke (ISO-3166 sayısal kodları ve merkez koordinatları)
       const partnerCountries = [
         { id: "620", en: "Portugal",  tr: "Portekiz",    coords: [-8.2245, 39.3999], lift: 42, dx: -7, dy: 13,  anchor: "end" },
         { id: "348", en: "Hungary",   tr: "Macaristan",  coords: [19.5033, 47.1625], lift: 32, dx: 7,  dy: -6,  anchor: "start" },
@@ -723,7 +1240,6 @@
 
       const partnerIds = new Set(partnerCountries.map((c) => c.id));
 
-      // Ok ucu (Arrowhead) tanımı
       const defs = svg.append("defs");
       defs.append("marker")
         .attr("id", "partner-arrow")
@@ -741,7 +1257,6 @@
         const world = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
         const countries = topojson.feature(world, world.objects.countries).features;
 
-        // Ülke sınırları
         const countryPaths = svg.append("g")
           .selectAll("path")
           .data(countries)
@@ -776,7 +1291,6 @@
             .attr("stroke-dasharray", `${totalLen} ${totalLen}`)
             .attr("stroke-dashoffset", totalLen);
 
-          // Hedef ülke üzerindeki nokta
           const dot = labelsGroup.append("circle")
             .attr("class", "partner-marker")
             .attr("cx", pt[0])
@@ -787,7 +1301,6 @@
             .attr("stroke-width", 1.1)
             .attr("opacity", 0);
 
-          // Hedef ülke etiketi
           const label = labelsGroup.append("text")
             .attr("class", "map-label-halo map-country-label")
             .attr("data-en", country.en)
@@ -805,7 +1318,6 @@
           return { country, arcPath, totalLen, dot, label };
         });
 
-        // Çorum Merkez İşaretçisi
         svg.append("circle")
           .attr("cx", corumPt[0])
           .attr("cy", corumPt[1])
@@ -832,7 +1344,8 @@
           .attr("class", "map-label-halo")
           .text("Çorum");
 
-        // Sırasıyla Ok Animasyonu (Portekiz -> Macaristan -> Hırvatistan -> İtalya -> Romanya -> Polonya)
+        let loopTimer = null;
+
         function playSequentialArrows() {
           countryPaths
             .filter((d) => partnerIds.has(String(d.id)))
@@ -872,8 +1385,39 @@
           });
         }
 
-        playSequentialArrows();
-        setInterval(playSequentialArrows, 9500);
+        function showStatic() {
+          if (loopTimer) {
+            clearInterval(loopTimer);
+            loopTimer = null;
+          }
+          countryPaths
+            .filter((d) => partnerIds.has(String(d.id)))
+            .attr("fill", "#dfb97a");
+
+          arcItems.forEach(({ arcPath, dot, label }) => {
+            arcPath
+              .interrupt()
+              .attr("stroke-dashoffset", 0)
+              .attr("opacity", 0.88)
+              .attr("marker-end", "url(#partner-arrow)");
+            dot.interrupt().attr("opacity", 1);
+            label.interrupt().attr("opacity", 1);
+          });
+        }
+
+        function startLoop() {
+          if (loopTimer) return;
+          playSequentialArrows();
+          loopTimer = setInterval(playSequentialArrows, 9500);
+        }
+
+        mapController = { showStatic, startLoop };
+
+        if (a11yState.noMotion) {
+          showStatic();
+        } else {
+          startLoop();
+        }
       } catch (err) {
         console.error("Map load error:", err);
       }
@@ -884,58 +1428,84 @@
     /* --- ÇOK DİLLİ İÇERİK & MODAL --- */
     const translations = {
       en: {
+        skipLink: "Skip to main content",
         org: "HITIT UNIVERSITY<br />FACULTY OF SPORT SCIENCES",
         loc: "ÇORUM, TÜRKİYE",
         heroTitle: "Sport that brings people together.",
         heroSub: "An accredited faculty fostering European champions, outdoor &amp; alpine education, and inclusive community sport — connected through Erasmus+.",
         c1Title: "SPORT",
-        c1Desc: "European Kickboxing gold, 19 ÜNİLİG Bowling medals, and national wrestling titles.",
+        c1Desc: "European Kickboxing gold, back-to-back national bowling medal hauls (19 &amp; 17 medals), and wrestling titles.",
         c1Tags: "WAKO Europe · ÜNİLİG Bowling · Freestyle Wrestling",
-        c1Badge: "7 Photos · 3 Highlights",
+        c1Badge: "10 Photos · 4 Highlights",
         c2Title: "YOUTH &amp; OUTDOOR",
-        c2Desc: "Erciyes ski training camps, Kaçkar (3,937 m) international ascent, and campus orienteering.",
-        c2Tags: "Erciyes Skiing · Kaçkar Summit · Student Club Orienteering",
-        c2Badge: "6 Photos · 3 Highlights",
+        c2Desc: "Erciyes ski camps, applied water sports &amp; equestrianism courses for career readiness, and campus orienteering.",
+        c2Tags: "Erciyes Skiing · Water Sports &amp; Equestrianism · Orienteering",
+        c2Badge: "7 Photos · 3 Highlights",
         c3Title: "INCLUSION",
         c3Desc: "Goalball awareness with visually impaired athletes and Deaf Sports Federation partnerships.",
         c3Tags: "Goalball Awareness · Deaf Sports Federation · Equal Access",
         c3Badge: "4 Photos · 2 Highlights",
         c4Title: "EDUCATION &amp; COMMUNITY",
-        c4Desc: "SPORAK-accredited coaching education, 5-level national standards, and Red Crescent volunteering.",
-        c4Tags: "SPORAK Accredited · MYK Standards · Turkish Red Crescent",
-        c4Badge: "4 Photos · 3 Highlights",
+        c4Desc: "SPORAK-accredited coaching education, 5-level MYK standards, campus sports festivals, and Red Crescent volunteering.",
+        c4Tags: "SPORAK Accredited · Sports Festivals · Turkish Red Crescent",
+        c4Badge: "11 Photos · 5 Highlights",
+        c5Title: "INTERNATIONAL &amp; ERASMUS+",
+        c5Desc: "EACEA Erasmus+ Sport Info Day representation in Brussels and European staff teaching mobility with the Hungarian University of Sports Science.",
+        c5Tags: "Brussels EACEA · Hungary Staff Mobility · European Partnerships",
+        c5Badge: "3 Photos · 2 Highlights",
         moreBtn: "View highlights &amp; gallery →",
         euTitle: "From Çorum<br />to Europe.",
         euDesc: "Inclusion, coaching mobility &amp; diversity through sport and learning.",
         footerUnit: "Hitit University SBF",
-        footerRole: "Department of Physical Education and Sports"
+        footerRole: "Department of Physical Education and Sports",
+        a11yTitle: "Accessibility",
+        a11yFont: "Text Size",
+        a11yContrast: "High Contrast",
+        a11yGrayscale: "Grayscale",
+        a11yReadable: "Reading Spacing",
+        a11yLinks: "Highlight Links",
+        a11yMotion: "Pause Animations (Map &amp; Effects)",
+        a11yReset: "Reset Settings"
       },
       tr: {
+        skipLink: "Ana içeriğe atla",
         org: "HİTİT ÜNİVERSİTESİ<br />SPOR BİLİMLERİ FAKÜLTESİ",
         loc: "ÇORUM, TÜRKİYE",
         heroTitle: "İnsanları bir araya getiren spor.",
         heroSub: "Avrupa şampiyonları yetiştiren, doğa ve kış sporları eğitimi sunan, kapsayıcı toplum sporunu destekleyen; Erasmus+ ile Avrupa’ya bağlanan akredite fakülte.",
         c1Title: "SPOR &amp; MÜSABAKA",
-        c1Desc: "Avrupa Kick Boks şampiyonluğu, ÜNİLİG Bowling’de 19 madalya ve güreş seçmeleri birinciliği.",
+        c1Desc: "Avrupa Kick Boks şampiyonluğu, Bowling Türkiye Şampiyonalarında 19 ve 17 madalyalık başarılar ile güreş birinciliği.",
         c1Tags: "WAKO Avrupa · ÜNİLİG Bowling · Serbest Güreş",
-        c1Badge: "7 Fotoğraf · 3 Başlık",
+        c1Badge: "10 Fotoğraf · 4 Başlık",
         c2Title: "GENÇLİK &amp; DOĞA SPORLARI",
-        c2Desc: "Erciyes kayak kampı, Uluslararası Kaçkar (3937 m) zirve tırmanışı ve kampüs oryantiringi.",
-        c2Tags: "Erciyes Kayak · Kaçkar Zirvesi · Öğrenci Kulüpleri",
-        c2Badge: "6 Fotoğraf · 3 Başlık",
+        c2Desc: "Erciyes kayak kampı, mezun kariyerine katkı sağlayan kayak, su sporları ve binicilik dersleri ile kampüs oryantiringi.",
+        c2Tags: "Erciyes Kayak · Su Sporları ve Binicilik · Oryantiring",
+        c2Badge: "7 Fotoğraf · 3 Başlık",
         c3Title: "KAPSAYICILIK",
         c3Desc: "Görme engelli sporcularla golbol farkındalık etkinliği ve İşitme Engelliler Spor Federasyonu iş birliği.",
         c3Tags: "Golbol Farkındalığı · İşitme Engelliler Federasyonu · Eşit Katılım",
         c3Badge: "4 Fotoğraf · 2 Başlık",
         c4Title: "EĞİTİM &amp; TOPLUM",
-        c4Desc: "SPORAK akreditasyonlu antrenörlük eğitimi, 5 kademeli ulusal standartlar ve Kızılay gönüllülüğü.",
-        c4Tags: "SPORAK Akreditasyonu · MYK Standartları · Türk Kızılay",
-        c4Badge: "4 Fotoğraf · 3 Başlık",
+        c4Desc: "SPORAK akreditasyonu, 5 kademeli MYK standartları, kampüs spor şenlikleri ve Türk Kızılay gönüllülüğü.",
+        c4Tags: "SPORAK Akreditasyonu · Spor Şenlikleri · Türk Kızılay",
+        c4Badge: "11 Fotoğraf · 5 Başlık",
+        c5Title: "ULUSLARARASI &amp; ERASMUS+",
+        c5Desc: "Brüksel’de EACEA Erasmus+ Sport Info Day temsili ve Macaristan Spor Bilimleri Üniversitesi personel ders verme hareketliliği.",
+        c5Tags: "Brüksel EACEA · Macaristan Hareketliliği · Avrupa Proje Ortaklıkları",
+        c5Badge: "3 Fotoğraf · 2 Başlık",
         moreBtn: "Detayları ve galeriyi incele →",
         euTitle: "Çorum’dan<br />Avrupa’ya.",
         euDesc: "Spor ve öğrenme yoluyla kapsayıcılık, hareketlilik ve çeşitlilik.",
         footerUnit: "Hitit Üniversitesi SBF",
-        footerRole: "Beden Eğitimi ve Spor Bölümü"
+        footerRole: "Beden Eğitimi ve Spor Bölümü",
+        a11yTitle: "Erişilebilirlik",
+        a11yFont: "Metin Boyutu",
+        a11yContrast: "Yüksek Kontrast",
+        a11yGrayscale: "Gri Tonlama",
+        a11yReadable: "Okuma Aralığı",
+        a11yLinks: "Linkleri Vurgula",
+        a11yMotion: "Animasyonları Durdur (Harita)",
+        a11yReset: "Ayarları Sıfırla"
       }
     };
 
@@ -975,6 +1545,22 @@
             ]
           },
           {
+            meta: { en: "Samsun, Türkiye · TÜSF Intercollegiate Championship", tr: "Samsun · TÜSF Üniversiteler Arası Bowling Şampiyonası" },
+            title: {
+              en: "17 Medals (5 Gold, 4 Silver, 8 Bronze) & 2 Trophies in Intercollegiate Bowling",
+              tr: "Hitit Üniversitesi Sporcuları Bowling Şampiyonasından 17 Madalya ve 2 Kupa ile Döndü"
+            },
+            text: {
+              en: "Competing among 90 athletes from 9 universities under coaches Assoc. Prof. Dr. Emrah Yılmaz and Res. Asst. Mert Ayrancı, Hitit University claimed national titles in Men’s Doubles and Men’s Trios, 3rd place in Men’s Singles and Women’s Trios, and finished 2nd overall in Men’s and 3rd in Women’s standings.",
+              tr: "Samsun’da 9 üniversiteden 90 sporcunun katılımıyla düzenlenen şampiyonada Doç. Dr. Emrah Yılmaz ve Arş. Gör. Mert Ayrancı antrenörlüğündeki takımlarımız 5 altın, 4 gümüş ve 8 bronz olmak üzere 17 madalya ve 2 kupa kazandı. Çift Erkekler ve Üçlü Erkek Takımlarda Türkiye şampiyonu olan ekiplerimiz, genel klasmanda erkeklerde 2., kadınlarda 3. sırada yer aldı."
+            },
+            images: [
+              "https://cdn.hitit.edu.tr/sbf/images/original/70489_2503181553648.jpg",
+              "https://cdn.hitit.edu.tr/sbf/images/original/97739_2503181553175.jpg",
+              "https://cdn.hitit.edu.tr/sbf/images/original/38082_2503181553757.jpg"
+            ]
+          },
+          {
             meta: { en: "June 2026 · Çorum, Türkiye", tr: "Haziran 2026 · Çorum" },
             title: {
               en: "Eren Uzun Crowned Champion in Deaf European Wrestling Trials",
@@ -992,7 +1578,7 @@
         ]
       },
       outdoor: {
-        title: { en: "YOUTH & OUTDOOR — Alpine, Ski & Campus Activities", tr: "GENÇLİK & DOĞA SPORLARI — Kamp, Zirve ve Rekreasyon" },
+        title: { en: "YOUTH & OUTDOOR — Skiing, Water Sports, Equestrianism & Campus", tr: "GENÇLİK & DOĞA SPORLARI — Uygulamalı Dersler, Kamp ve Rekreasyon" },
         stories: [
           {
             meta: { en: "March 2026 · Erciyes Ski Center", tr: "Mart 2026 · Erciyes Kayak Merkezi" },
@@ -1009,18 +1595,19 @@
             ]
           },
           {
-            meta: { en: "August 2014 · Kaçkar Mountains (3,937 m)", tr: "Ağustos 2014 · Kaçkar Dağları (3937 m)" },
+            meta: { en: "June 2026 · Applied Field Education & Employability", tr: "Haziran 2026 · Uygulamalı Eğitim ve Mezun İstihdamı" },
             title: {
-              en: "15th International Victory Week Summit Ascent (Kaçkar 3,937 m)",
-              tr: "Uluslararası 15. Zafer Haftası Tırmanışı (Kaçkar 3937 m)"
+              en: "Skiing, Water Sports & Equestrianism Courses Empowering Graduate Careers",
+              tr: "Kayak, Su Sporları ve Binicilik Dersleri Mezunlarımızın Kariyerine Katkı Sağlıyor"
             },
             text: {
-              en: "Represented by faculty member Dr. Zafer Doğru alongside 66 mountaineers from Türkiye, Azerbaijan, and Iran, the international expedition summited Mount Kaçkar (3,937 m) via Yukarı Kavrun and Öküz Çayırı base camps.",
-              tr: "Öğretim üyemiz Yrd. Doç. Dr. Zafer Doğru’nun katılımıyla Türkiye, Azerbaycan ve İran’dan 66 dağcıyla gerçekleştirilen uluslararası faaliyet kapsamında 3937 m rakımlı Kaçkar zirvesine tırmanış başarıyla tamamlandı."
+              en: "Practice-based courses in skiing, water sports, and equestrianism develop students’ field competence alongside leadership, communication, organization management, teamwork, and problem-solving skills. Graduates including Ahmet Demirbaş, Cemal Deringül, Taha Kemal Aydın, Eren Çağrı Tuna, Doğuhan Kuzu, Hakan Çamiçi, and Muhammed Emirhan Koltukçu successfully continue their professional careers across diverse sectors.",
+              tr: "Fakültemiz bünyesinde yürütülen uygulamalı Kayak, Su Sporları ve Binicilik dersleri; öğrencilere branş deneyiminin yanı sıra liderlik, iletişim, organizasyon yönetimi, takım çalışması ve problem çözme becerileri kazandırıyor. Bu dersleri başarıyla tamamlayan mezunlarımız Ahmet Demirbaş, Cemal Deringül, Taha Kemal Aydın, Eren Çağrı Tuna, Doğuhan Kuzu, Hakan Çamiçi ve Muhammed Emirhan Koltukçu çeşitli kurum ve sektörlerde kariyerlerini başarıyla sürdürüyor."
             },
             images: [
-              "https://cdn.hitit.edu.tr/sbf/images/original/3182_1112014191151872.png",
-              "https://cdn.hitit.edu.tr/sbf/images/original/71532_111201420580719.png"
+              "https://cdn.hitit.edu.tr/sbf/images/original/whatsapp-image-2026-06-12-at-130351-3-20260612140715649.jpeg",
+              "https://cdn.hitit.edu.tr/sbf/images/original/whatsapp-image-2026-06-12-at-141826-20260612142057828.jpeg",
+              "https://cdn.hitit.edu.tr/sbf/images/original/whatsapp-image-2026-06-12-at-130351-2-20260612140716051.jpeg"
             ]
           },
           {
@@ -1077,7 +1664,7 @@
         ]
       },
       education: {
-        title: { en: "EDUCATION & COMMUNITY — Quality, Standards & Volunteering", tr: "EĞİTİM & TOPLUM — Akreditasyon, Standartlar ve Gönüllülük" },
+        title: { en: "EDUCATION & COMMUNITY — Quality, Campus Festivals & Volunteering", tr: "EĞİTİM & TOPLUM — Akreditasyon, Spor Şenlikleri ve Gönüllülük" },
         stories: [
           {
             meta: { en: "November 6, 2026 · SPORAK / YÖKAK", tr: "6 Kasım 2026 · SPORAK / YÖKAK" },
@@ -1121,6 +1708,76 @@
               "https://cdn.hitit.edu.tr/sbf/images/original/whatsapp-image-2026-11-17-at-142333-1-20261117142439296.jpeg",
               "https://cdn.hitit.edu.tr/sbf/images/original/whatsapp-image-2026-11-17-at-142333-3-20261117142440103.jpeg"
             ]
+          },
+          {
+            meta: { en: "12 Dec 2025 – 19 Jan 2026 · Hitit University Campus", tr: "12 Aralık 2025 – 19 Ocak 2026 · Hitit Üniversitesi Kampüsü" },
+            title: {
+              en: "2025–2026 Campus Sports Festival Across 6 Disciplines",
+              tr: "2025–2026 Spor Şenlikleri Altı Branşta Yoğun Katılımla Tamamlandı"
+            },
+            text: {
+              en: "Bringing together students and university staff in darts, basketball, table tennis, futsal, badminton, and volleyball, the 2025–2026 Sports Festival highlighted fair play, friendship, solidarity, physical activity, and healthy living across the campus.",
+              tr: "Üniversitemiz personeli ve öğrencilerinin yoğun katılımıyla dart, basketbol, masa tenisi, futsal, badminton ve voleybol branşlarında düzenlenen 2025–2026 Spor Şenlikleri; dostluk, dayanışma, fair-play anlayışı ve sağlıklı yaşam bilincini kampüs geneline taşıdı."
+            },
+            images: [
+              "https://cdn.hitit.edu.tr/sks/images/original/602282046-18032311460749749-2317437447632656878-n-20260128161210667.png",
+              "https://cdn.hitit.edu.tr/sks/images/original/602391860-18032311535749749-531862811245674656-n-20260128161211027.png",
+              "https://cdn.hitit.edu.tr/sks/images/original/590300119-18031042367749749-2843725818531733738-n-20260128161222343.png",
+              "https://cdn.hitit.edu.tr/sks/images/original/600023635-18031571984749749-8489594116776933365-n-20260128161232341.png"
+            ]
+          },
+          {
+            meta: { en: "Hitit University · Campus Sports Community", tr: "Hitit Üniversitesi · Spor Şenlikleri" },
+            title: {
+              en: "Hitit University Sports Festival Award Ceremony",
+              tr: "Hitit Üniversitesi Spor Şenlikleri Ödül Töreni"
+            },
+            text: {
+              en: "Top performers of the Hitit University Sports Festival received their trophies and medals at a celebratory award ceremony recognizing participating students, academic faculty, and administrative staff.",
+              tr: "Hitit Üniversitesi Spor Şenliklerinin ‘en’leri düzenlenen coşkulu ödül töreninde kupa ve madalyalarına kavuştu. Turnuvalara katılım gösteren tüm öğrenci, akademik ve idari personelimiz bir araya gelerek sporun birleştirici coşkusunu paylaştı."
+            },
+            images: [
+              "https://cdn.hitit.edu.tr/sks/images/original/2-20250825100814659.jpg",
+              "https://cdn.hitit.edu.tr/sks/images/original/3-20250825100815044.jpg",
+              "https://cdn.hitit.edu.tr/sks/images/original/12-20250825100816620.jpg"
+            ]
+          }
+        ]
+      },
+      erasmus: {
+        title: {
+          en: "INTERNATIONAL & ERASMUS+ — European Mobility & Partnerships",
+          tr: "ULUSLARARASI & ERASMUS+ — Avrupa Hareketliliği ve Proje İş Birlikleri"
+        },
+        stories: [
+          {
+            meta: { en: "May 2025 · Hungarian University of Sports Science", tr: "Mayıs 2025 · Macaristan Spor Bilimleri Üniversitesi" },
+            title: {
+              en: "Erasmus+ Staff Teaching Mobility: Dr. Mira Ambrus Visits Hitit University",
+              tr: "Erasmus+ Personel Ders Verme Hareketliliği Ziyareti"
+            },
+            text: {
+              en: "Visiting Hitit University under Erasmus+ Staff Teaching Mobility, Dr. Mira Ambrus from the Hungarian University of Sports Science met with HUZEM leadership and academic staff to explore joint initiatives between the two universities.",
+              tr: "Erasmus+ Personel Ders Verme Hareketliliği kapsamında Hungarian University of Sports Science’tan gelen Dr. Mira Ambrus, üniversitemizi ve HUZEM’i ziyaret ederek yöneticilerimiz ve akademik personelimizle iki üniversite arasındaki olası ortak projeler üzerine görüş alışverişinde bulundu."
+            },
+            images: [
+              "https://cdn.hitit.edu.tr/uzem/images/original/44450_2505161555606.jpg"
+            ]
+          },
+          {
+            meta: { en: "16 December 2024 · Brussels, Belgium (EACEA)", tr: "16 Aralık 2024 · Brüksel, Belçika (EACEA)" },
+            title: {
+              en: "ERASMUS+ Sport Info Day 2025 Representation in Brussels",
+              tr: "Brüksel’de ERASMUS+ Sport Info Day 2025 Katılımı"
+            },
+            text: {
+              en: "Invited by the European Education and Culture Executive Agency (EACEA), Assoc. Prof. Dr. Mehmet Kemal Aydın represented Hitit University and HUZEM in Brussels, establishing bilateral contacts for future European project partnerships.",
+              tr: "Doç. Dr. Mehmet Kemal Aydın, Avrupa Komisyonu EACEA tarafından Brüksel’de düzenlenen ERASMUS+ Sport Info Day 2025 etkinliğine davetli olarak katılarak Hitit Üniversitesini temsil etti ve Avrupa üniversiteleriyle proje ortaklıklarına yönelik temaslar gerçekleştirdi."
+            },
+            images: [
+              "https://cdn.hitit.edu.tr/uzem/images/original/66894_2412251029991.jpg",
+              "https://cdn.hitit.edu.tr/uzem/images/original/35273_2412251029523.jpg"
+            ]
           }
         ]
       }
@@ -1138,6 +1795,11 @@
           el.innerHTML = translations[lang][key];
         }
       });
+
+      document.getElementById("a11yFab").setAttribute(
+        "aria-label",
+        lang === "tr" ? "Erişilebilirlik Seçenekleri" : "Accessibility Options"
+      );
 
       document.querySelectorAll(".map-country-label").forEach((el) => {
         const labelText = el.getAttribute(`data-${lang}`);
@@ -1197,8 +1859,14 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        toggleA11yPanel(false);
+      }
     });
+
+    /* Sayfa açılışında kayıtlı erişilebilirlik tercihlerini uygula */
+    applyA11yState();
   </script>
 </body>
 </html>
